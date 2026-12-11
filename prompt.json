@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-return-code",
+  "name": "Return code",
+  "description": "Numeric exit status of the last command, shown only when it is non-zero; signals are shown by name.",
+  "target": "segment",
+  "alternativeTo": "zpm-zsh/pr-return",
+  "variable": "pr_return_code",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_RETURN_CODE_SYMBOL": {
+      "type": "string",
+      "default": "✘",
+      "description": "Symbol shown before the exit status."
+    },
+    "PR_RETURN_CODE_SIGNALS": {
+      "type": "number",
+      "default": 1,
+      "description": "1 shows signal names (INT, KILL, TERM) for statuses above 128, 0 always shows numbers."
+    }
+  },
+  "variants": [
+    {
+      "id": "error",
+      "description": "The last command exited with a non-zero status.",
+      "when": {
+        "exit": "error"
+      },
+      "sample": [
+        {
+          "text": "{PR_RETURN_CODE_SYMBOL} 127",
+          "style": [
+            "red",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "The last command succeeded.",
+      "sample": []
+    }
+  ]
+}
